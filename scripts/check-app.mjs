@@ -13,6 +13,16 @@ check('Stockage photos préservé', /const PHOTO_DB='cuisinePro_photos_v1'/.test
 check('Synchronisation Supabase présente', /createClient\(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY\)/.test(html));
 check('Effacement automatique des archives désactivé', /async function purgeExpiredRecords\(\)\{\/\* Conservation volontaire/.test(html));
 
+const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
+try {
+  new vm.Script(sw, { filename: 'sw.js' });
+  checks.push({ name: 'Syntaxe du service worker', ok: true });
+} catch (error) {
+  checks.push({ name: `Syntaxe du service worker: ${error.stack || error.message}`, ok: false });
+}
+check('Recette Sauce au poivre vert présente', /sauce-poivre-vert-1l/.test(html));
+check('Migration de la recette vers la liste de courses présente', /shoppingPepperSauceSeeded/.test(html));
+
 const prep = await readFile(new URL('./prepare-web.mjs', import.meta.url), 'utf8');
 check('Pages légales incluses dans les builds mobiles', /'confidentialite\.html', 'conditions\.html'/.test(prep));
 const privacy = await readFile(new URL('../confidentialite.html', import.meta.url), 'utf8');
