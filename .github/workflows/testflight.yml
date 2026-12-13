@@ -31,6 +31,18 @@ jobs:
           npm run cap:add:ios
           npm run cap:sync
 
+      - name: Déclarer le chiffrement iOS
+        run: |
+          PLIST="ios/App/App/Info.plist"
+          test -f "$PLIST" || (echo "Info.plist introuvable : $PLIST" && exit 1)
+          if /usr/libexec/PlistBuddy -c "Print :ITSAppUsesNonExemptEncryption" "$PLIST" >/dev/null 2>&1; then
+            /usr/libexec/PlistBuddy -c "Delete :ITSAppUsesNonExemptEncryption" "$PLIST"
+          fi
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST"
+          plutil -lint "$PLIST"
+          echo "Déclaration de chiffrement intégrée :"
+          /usr/libexec/PlistBuddy -c "Print :ITSAppUsesNonExemptEncryption" "$PLIST"
+
       - name: Importer le certificat de distribution Apple
         uses: apple-actions/import-codesign-certs@v3
         with:
@@ -107,6 +119,22 @@ jobs:
           IPA_PATH="$(find build/export -maxdepth 1 -name '*.ipa' -print -quit)"
           test -n "$IPA_PATH" || (echo "Aucun fichier IPA exporté" && exit 1)
           echo "IPA_PATH=$IPA_PATH" >> "$GITHUB_ENV"
+
+      - name: Vérifier la déclaration dans le fichier IPA
+        run: |
+          APP_INFO="$(unzip -Z1 "$IPA_PATH" | grep -E '^Payload/[^/]+\\.app/Info.plist        uses: apple-actions/upload-testflight-build@v5
+        with:
+          app-path: ${{ env.IPA_PATH }}
+          issuer-id: ${{ secrets.APPSTORE_ISSUER_ID }}
+          api-key-id: ${{ secrets.APPSTORE_API_KEY_ID }}
+          api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+ | head -n 1)"
+          test -n "$APP_INFO" || (echo "Info.plist introuvable dans le fichier IPA" && exit 1)
+          unzip -p "$IPA_PATH" "$APP_INFO" > build/Exported-Info.plist
+          plutil -lint build/Exported-Info.plist
+          VALUE="$(/usr/libexec/PlistBuddy -c "Print :ITSAppUsesNonExemptEncryption" build/Exported-Info.plist)"
+          test "$VALUE" = "false" || (echo "Déclaration de chiffrement incorrecte : $VALUE" && exit 1)
+          echo "Vérification IPA réussie : ITSAppUsesNonExemptEncryption=false"
 
       - name: Envoyer le build sur TestFlight
         uses: apple-actions/upload-testflight-build@v5
