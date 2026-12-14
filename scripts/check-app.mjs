@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import ts from 'typescript';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const checks = [];
@@ -39,6 +40,11 @@ for (let i = 0; i < inlineScripts.length; i++) {
     new vm.Script(body, { filename: `index-inline-${i + 1}.js` });
     checks.push({ name: `Syntaxe JavaScript intégrée #${i + 1}`, ok: true });
   } catch (error) {
+    const parsed = ts.createSourceFile('inline.js', body, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+    for (const diagnostic of parsed.parseDiagnostics) {
+      const pos = parsed.getLineAndCharacterOfPosition(diagnostic.start || 0);
+      console.log('DIAGNOSTIC TYPESCRIPT', pos.line + 1, pos.character + 1, ts.flattenDiagnosticMessageText(diagnostic.messageText, '\\n'));
+    }
     checks.push({ name: `Syntaxe JavaScript intégrée #${i + 1}: ${error.stack || error.message}`, ok: false });
   }
 }
