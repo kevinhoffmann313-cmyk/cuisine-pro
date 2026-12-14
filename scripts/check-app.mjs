@@ -52,6 +52,7 @@ for (let i = 0; i < inlineScripts.length; i++) {
       function findMissing(node) { if (node.isMissing && node.isMissing()) missing.push({kind: ts.SyntaxKind[node.kind], pos: node.pos, end: node.end, parent: node.parent && ts.SyntaxKind[node.parent.kind], at: body.slice(Math.max(0,node.pos-100), Math.min(body.length,node.end+100))}); ts.forEachChild(node, findMissing); }
       findMissing(parsed);
       console.log('MISSING TOKENS', missing.slice(-30));
+      console.log('TOP LEVEL', parsed.statements.map(n => ({kind: ts.SyntaxKind[n.kind], start: n.getStart(parsed), end: n.end, line: parsed.getLineAndCharacterOfPosition(n.getStart(parsed)).line + 1, text: body.slice(n.getStart(parsed), Math.min(n.getStart(parsed)+90, body.length))})));
     }
     checks.push({ name: `Syntaxe JavaScript intégrée #${i + 1}: ${error.stack || error.message}`, ok: false });
   }
