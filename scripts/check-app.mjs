@@ -44,6 +44,10 @@ for (let i = 0; i < inlineScripts.length; i++) {
     for (const diagnostic of parsed.parseDiagnostics) {
       const pos = parsed.getLineAndCharacterOfPosition(diagnostic.start || 0);
       console.log('DIAGNOSTIC TYPESCRIPT', pos.line + 1, pos.character + 1, ts.flattenDiagnosticMessageText(diagnostic.messageText, '\\n'));
+      const openNodes = [];
+      function walk(node, depth = 0) { if (node.end === body.length) openNodes.push({kind: ts.SyntaxKind[node.kind], start: node.getStart(parsed), depth, text: body.slice(node.getStart(parsed), Math.min(node.getStart(parsed) + 100, body.length))}); ts.forEachChild(node, child => walk(child, depth + 1)); }
+      walk(parsed);
+      console.log('OPEN NODES', openNodes.slice(-20));
     }
     checks.push({ name: `Syntaxe JavaScript intégrée #${i + 1}: ${error.stack || error.message}`, ok: false });
   }
