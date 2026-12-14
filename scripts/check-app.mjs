@@ -48,6 +48,10 @@ for (let i = 0; i < inlineScripts.length; i++) {
       function walk(node, depth = 0) { if (node.end === body.length) openNodes.push({kind: ts.SyntaxKind[node.kind], start: node.getStart(parsed), depth, text: body.slice(node.getStart(parsed), Math.min(node.getStart(parsed) + 100, body.length))}); ts.forEachChild(node, child => walk(child, depth + 1)); }
       walk(parsed);
       console.log('OPEN NODES', openNodes.slice(-20));
+      const missing = [];
+      function findMissing(node) { if (node.isMissing && node.isMissing()) missing.push({kind: ts.SyntaxKind[node.kind], pos: node.pos, end: node.end, parent: node.parent && ts.SyntaxKind[node.parent.kind], at: body.slice(Math.max(0,node.pos-100), Math.min(body.length,node.end+100))}); ts.forEachChild(node, findMissing); }
+      findMissing(parsed);
+      console.log('MISSING TOKENS', missing.slice(-30));
     }
     checks.push({ name: `Syntaxe JavaScript intégrée #${i + 1}: ${error.stack || error.message}`, ok: false });
   }
