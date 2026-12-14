@@ -12,6 +12,13 @@
 </style></head><body><div class="app"><header class="top"><div class="brand"><div class="logo">♨</div><div><h1>Cuisine Pro</h1><p>Hygiène · Recettes · Production</p></div></div><div class="status" id="connectionStatus">● Stockage local actif</div></header><div class="layout"><nav id="nav"><button class="active" data-page="home"><span class="nav-icon">⌂</span>Accueil</button><button data-page="hygiene"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10v3H7zM6 6h12v15H6z"/><path d="m9 13 2 2 4-4"/></svg></span>Hygiène</button><button data-page="trace"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h4M8 12h8M8 16h8M8 8h3"/></svg></span>Traçabilité</button><button data-page="recipes"><span class="nav-icon" aria-hidden="true" style="font-size:20px">👨‍🍳</span>Recettes</button><button data-page="settings"><span class="nav-icon">⚙</span>Données</button><div class="nav-foot">Version 0.2<br>Données enregistrées sur cet appareil.</div></nav><main class="content" id="main"></main></div></div><div id="modalRoot"></div><div id="toastRoot"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// Compatibilité Safari / WebView iOS : certaines versions ne proposent pas structuredClone.
+if(typeof window.structuredClone!=='function'){
+  window.structuredClone=function(value){
+    if(value===undefined)return undefined;
+    return JSON.parse(JSON.stringify(value));
+  };
+}
 const SUPABASE_URL='https://vezzbekmqxpuoserdoub.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_FHy4QW5z9ILOFRYrp4ky0A_yFLNz21X';
 let supabaseClient=null, cloudUser=null, cloudReady=false;
