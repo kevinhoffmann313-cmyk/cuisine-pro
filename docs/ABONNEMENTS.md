@@ -1,7 +1,7 @@
 # Abonnements Cuisine Pro — intégration à terminer
 
 ## Prix et produit
-- Produit mensuel à afficher : 4,99 €/mois.
+- Produit mensuel à afficher : 3,99 €/mois.
 - Identifiants suggérés à créer dans App Store Connect et Google Play Console : `cuisine_pro_premium_monthly` (vérifier l'identifiant exact accepté par chaque boutique).
 - Un achat ne doit jamais être considéré comme valide sur la seule base du navigateur ou d'un champ `localStorage`.
 
