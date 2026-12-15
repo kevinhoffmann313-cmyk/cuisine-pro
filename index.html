@@ -149,12 +149,20 @@ function premium(){const active=isPremium();return `
   <article class="premium-feature"><span class="premium-feature-icon">☷</span><div><h3>Production & courses</h3><p>Calculez les quantités, préparez vos productions et regroupez vos listes de courses.</p></div></article>
  </div>
  <section class="premium-price-card">
-  ${active?'<span class="pill">PREMIUM ACTIVÉ</span>':'<span class="premium-price-label">7 JOURS GRATUITS · PUIS ABONNEMENT MENSUEL</span>'}
+  ${active?'<span class="pill">PREMIUM ACTIVÉ</span>':'<span class="premium-price-label">ABONNEMENT ANNUEL</span>'}
+  <div class="premium-price">39,99 € <span>/ an</span></div>
+  <p>Soit environ 3,33 € par mois, avec une facturation annuelle.</p>
+  <div class="premium-separator"></div>
+  <p class="premium-renewal">L’abonnement annuel est facturé 39,99 € à la souscription, puis à chaque renouvellement annuel. Vous pouvez le résilier à tout moment depuis les réglages de votre compte Apple, avant la prochaine échéance.</p>
+  ${active?'<button class="premium-cta" disabled>Votre accès Premium est actif</button>':'<button class="premium-cta" disabled>Offre annuelle — achat via l’App Store bientôt disponible</button>'}
+ </section>
+ <section class="premium-price-card">
+  <span class="premium-price-label">ABONNEMENT MENSUEL</span>
   <div class="premium-price">3,99 € <span>/ mois</span></div>
   <p>3,99 € par mois, facturés mensuellement.</p>
   <div class="premium-separator"></div>
   <p class="premium-renewal"><strong>7 jours d’essai gratuit.</strong> À la fin de cette période, 3,99 € seront automatiquement facturés chaque mois, puis à chaque renouvellement mensuel. Vous pouvez annuler à tout moment depuis les réglages de votre compte Apple. Pour éviter le premier prélèvement, résiliez avant la fin des 7 jours gratuits.</p>
-  ${active?'<button class="premium-cta" disabled>Votre accès Premium est actif</button>':'<button class="premium-cta" disabled>Abonnement via l’App Store — configuration en cours</button>'}
+  ${active?'<button class="premium-cta" disabled>Votre accès Premium est actif</button>':'<button class="premium-cta" disabled>Offre mensuelle — achat via l’App Store bientôt disponible</button>'}
   <p class="premium-footnote">La disponibilité des fonctionnalités dépend de votre abonnement et de la connexion à votre compte.</p>
  </section>
  <div class="premium-back"><button class="btn" data-action="premium-back">Retour à Cuisine Pro</button></div>
