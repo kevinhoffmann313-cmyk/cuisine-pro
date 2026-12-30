@@ -13,7 +13,9 @@ jobs:
     timeout-minutes: 45
     env:
       CUISINE_PRO_IOS_PAYMENTS_REQUIRED: 'true'
-      REVENUECAT_IOS_PUBLIC_KEY: ${{ vars.REVENUECAT_IOS_PUBLIC_KEY }}
+      # Public iOS SDK identifier, embedded in the signed app. Never use a secret REST API key here.
+      # An Actions repository variable can override it without another code change.
+      REVENUECAT_IOS_PUBLIC_KEY: ${{ vars.REVENUECAT_IOS_PUBLIC_KEY || 'appl_VCGWkJdAAETXPmJNkQkSzRIXVhc' }}
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4

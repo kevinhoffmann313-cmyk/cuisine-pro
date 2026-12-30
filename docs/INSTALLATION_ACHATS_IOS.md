@@ -16,7 +16,7 @@ Les identifiants constatés dans App Store Connect sont `cuisinepro_premium` (1 
 - Contrôler le retour HTTP 200 pour un compte authentifié et 401 sans identité. Les droits restent protégés par RLS ; l'API client n'écrit pas dans la table.
 
 ## 3. GitHub (aucun lancement automatique de TestFlight)
-Dans Settings > Secrets and variables > Actions > Variables, créer `REVENUECAT_IOS_PUBLIC_KEY` avec la clé SDK publique iOS. Le workflow TestFlight exige cette clé. Les clés secrètes serveur restent dans Supabase.
+La clé SDK publique iOS fournie dans RevenueCat est configurée dans le workflow TestFlight. Elle est destinée à être intégrée à l’application cliente ; ce n’est pas une clé secrète REST. Pour la remplacer sans modifier le code, définir `REVENUECAT_IOS_PUBLIC_KEY` dans Settings > Secrets and variables > Actions > Variables. Les clés secrètes serveur restent exclusivement dans Supabase.
 
 ## 4. App Store Connect et test
 - Vérifier l'état des deux abonnements. Si les deux donnent les mêmes fonctionnalités, les configurer au même niveau de service. Soumettre les deux ensemble avec la nouvelle version, si le mensuel n'a pas encore été inclus.
