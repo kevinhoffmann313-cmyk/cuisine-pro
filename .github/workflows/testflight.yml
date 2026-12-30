@@ -2,6 +2,10 @@ name: Préparer et envoyer Cuisine Pro sur TestFlight
 
 on:
   workflow_dispatch:
+  push:
+    branches: [testflight-build-3]
+    paths:
+      - '.github/workflows/testflight.yml'
 
 permissions:
   contents: read
