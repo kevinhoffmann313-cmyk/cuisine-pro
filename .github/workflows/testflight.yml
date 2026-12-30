@@ -11,6 +11,9 @@ jobs:
     name: Build iOS signé et envoi TestFlight
     runs-on: macos-26
     timeout-minutes: 45
+    env:
+      CUISINE_PRO_IOS_PAYMENTS_REQUIRED: 'true'
+      REVENUECAT_IOS_PUBLIC_KEY: ${{ vars.REVENUECAT_IOS_PUBLIC_KEY }}
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -27,6 +30,9 @@ jobs:
 
       - name: Installer les dépendances
         run: npm install
+
+      - name: Vérifier les achats intégrés (tests sans transaction)
+        run: npm run test:ios-payments
 
       - name: Préparer les fichiers web
         run: npm run prepare:web

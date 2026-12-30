@@ -10,7 +10,8 @@
     "cap:open:android": "cap open android",
     "cap:add:ios": "npm run prepare:web && cap add ios",
     "cap:add:android": "npm run prepare:web && cap add android",
-    "build:mobile": "npm run prepare:web && cap sync"
+    "build:mobile": "npm run prepare:web && cap sync",
+    "test:ios-payments": "node --test scripts/test-native-payments.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^7.4.3",
@@ -20,6 +21,7 @@
     "@capacitor/cli": "^7.4.3",
     "@capacitor/ios": "^7.4.3",
     "@capacitor/android": "^7.4.3",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "esbuild": "^0.25.0"
   }
 }

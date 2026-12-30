@@ -58,6 +58,8 @@ jobs:
           node-version: 22
       - name: Installer les dépendances
         run: npm install
+      - name: Vérifier les achats intégrés (tests sans transaction)
+        run: npm run test:ios-payments
       - name: Générer le projet iOS
         run: npm run cap:add:ios
       - name: Synchroniser Capacitor
